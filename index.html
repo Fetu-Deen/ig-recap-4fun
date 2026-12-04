@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram Year Recap (unofficial)</title>
+<meta name="description" content="Turn your Instagram data into 12 Story slides. Free, unofficial, and your data never leaves your phone.">
+<meta property="og:title" content="Your Instagram year, investigated">
+<meta property="og:description" content="12 Story slides about your year on Instagram. Free, unofficial, and your data never leaves your phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* VOICE: deadpan "official investigation" with jokes. IDEA: a manila case file.
+     PICTURE: the slides themselves. COLOUR + TYPE: manila, ink, stamp red; Anton + Courier Prime.
+     LAYOUT: one column, four numbered steps, slides in a sideways strip. */
+  :root {
+    --manila: #E9C46A; --cobalt: #1D3FCC; --tomato: #E4462B;
+    --ink: #000000; --paper: #FFF8E7; --red: #C8161D;
+    --display: "Anton", Impact, "Arial Narrow", sans-serif;
+    --type: "Courier Prime", "Courier New", Courier, monospace;
+    --cover: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  body { background: var(--manila); color: var(--ink); font: 400 17px/1.55 var(--type); overflow-x: clip; }
+  a { color: inherit; }
+
+  /* ---------- Page ---------- */
+  .p-wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+  .p-top { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; font-size: 15px;
+           padding: 18px 0 14px; border-bottom: 4px solid var(--ink); }
+  .p-hero { padding: 34px 0 30px; }
+  .p-hero h1 { font: 400 clamp(54px, 15vw, 112px)/0.93 var(--display); text-wrap: balance; }
+  .p-lead { font-size: 18px; margin-top: 18px; max-width: 34em; }
+  .p-stamp { display: inline-block; margin-top: 20px; font: 400 30px/1 var(--display); text-transform: uppercase;
+             color: var(--red); border: 5px solid var(--red); border-radius: 10px; padding: 8px 16px 6px;
+             transform: rotate(-5deg); }
+  .p-strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+             padding: 22px 20px 10px; margin: 0 -20px; overscroll-behavior-x: contain; }
+  .p-examples { --fw: 180px; }
+  .p-small { font-size: 14px; }
+  .p-step { padding: 30px 0; border-top: 4px solid var(--ink); }
+  .p-h { display: flex; align-items: baseline; gap: 14px; font: 400 clamp(32px, 8.5vw, 46px)/1.02 var(--display);
+         margin-bottom: 16px; text-wrap: balance; }
+  .p-num { font-size: 1.5em; line-height: .8; }
+  .p-taps { padding-left: 1.4em; display: grid; gap: 12px; }
+  .p-taps li::marker { font-weight: 700; }
+  .p-must { background: var(--paper); border: 3px solid var(--red); border-radius: 10px; padding: 8px 12px; margin: 8px 0; }
+  .p-must b { color: var(--red); }
+  .p-note, .p-help { margin-top: 12px; }
+  .p-privacy { margin-top: 16px; font-size: 15px; padding-left: 12px; border-left: 4px solid var(--ink); }
+  .p-more { margin-top: 12px; }
+  .p-more summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+  .p-btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; gap: 8px;
+           min-height: 48px; padding: 12px 20px; border-radius: 12px; border: 3px solid var(--ink);
+           background: var(--ink); color: var(--manila); font: 700 18px/1.2 var(--type); cursor: pointer; text-decoration: none; }
+  .p-btn.p-big { width: 100%; min-height: 60px; font-size: 20px; }
+  .p-btn.p-ghost { background: transparent; color: var(--ink); }
+  .p-btn:disabled { opacity: .55; cursor: wait; }
+  .p-sr:focus-visible + .p-btn, .p-sr:focus-visible + .p-link,
+  .p-btn:focus-visible, .p-link:focus-visible, .p-field input:focus-visible, .p-field select:focus-visible,
+  summary:focus-visible, .p-strip:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .p-link { text-decoration: underline; cursor: pointer; font-weight: 700; }
+  .p-sr { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+  .p-drop.p-over { outline: 4px dashed var(--ink); outline-offset: 10px; border-radius: 12px; }
+  .p-status { margin-top: 14px; font-weight: 700; min-height: 1.55em; }
+  .p-status.p-err { color: var(--red); }
+  .p-fields { display: grid; gap: 12px; margin-bottom: 4px; }
+  .p-field { display: grid; gap: 4px; font-weight: 700; font-size: 15px; }
+  .p-field input, .p-field select { font: 400 17px/1.3 var(--type); padding: 10px 12px; min-height: 48px; width: 100%;
+           border: 3px solid var(--ink); border-radius: 10px; background: var(--paper); color: var(--ink); }
+  @media (min-width: 600px) { .p-fields { grid-template-columns: 1fr 1fr 120px; } }
+  .p-deck { --fw: min(76vw, 300px); }
+  .p-frame { flex: none; width: var(--fw); aspect-ratio: 9 / 16; position: relative; overflow: hidden;
+             border-radius: 10px; scroll-snap-align: center; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+  .p-stage { position: absolute; top: 0; left: 0; width: 1080px; height: 1920px;
+             transform: scale(var(--s, .25)); transform-origin: 0 0; }
+  .p-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+  .p-row { display: grid; gap: 10px; margin-top: 14px; }
+  .p-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; margin-top: 16px; }
+  .p-gallery img { width: 100%; aspect-ratio: 9 / 16; display: block; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+  .p-foot { border-top: 4px solid var(--ink); padding: 22px 0 56px; font-size: 15px; display: grid; gap: 8px; }
+  #capture { position: absolute; left: -99999px; top: 0; width: 1080px; height: 1920px; overflow: hidden; pointer-events: none; }
+
+  /* ---------- Slides (1080x1920, same as the Story images) ---------- */
+  .slide { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 250px 90px 270px;
+           overflow: hidden; text-align: left; line-height: normal; }
+  .slide.t-manila { background: var(--manila); color: var(--ink);   --accent: var(--red); }
+  .slide.t-cobalt { background: var(--cobalt); color: var(--paper); --accent: var(--manila); }
+  .slide.t-tomato { background: var(--tomato); color: var(--ink);   --accent: var(--ink); }
+  .slide.t-ink    { background: var(--ink);    color: var(--manila); --accent: var(--tomato); }
+  .slide.t-insta  { color: #fff; --accent: #fff;
+    background: radial-gradient(circle at 15% 108%, #FFDC80 0%, #FCAF45 12%, #F77737 24%, #F56040 32%, #FD1D1D 42%,
+                                #E1306C 54%, #C13584 66%, #833AB4 80%, #5851DB 92%, #405DE6 100%); }
+  .slide .file { display: flex; justify-content: space-between; align-items: baseline; font: 700 42px/1 var(--type);
+                 padding-bottom: 26px; border-bottom: 5px solid currentColor; }
+  .slide .main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .slide .big { font: 400 440px/0.9 var(--display); white-space: nowrap; }
+  .slide .big.mid { font-size: 300px; line-height: 1; }
+  .slide .label { font: 700 66px/1.15 var(--type); margin-top: 28px; }
+  .slide .note { font: 400 52px/1.38 var(--type); margin-top: 60px; max-width: 880px; }
+  .slide .note + .note { margin-top: 40px; }
+  .slide .headline { font: 400 168px/0.95 var(--display); }
+  .slide .headline.fit { white-space: nowrap; }
+  .slide .headline.huge { font-size: 230px; line-height: 1; }
+  .slide .sub { font: 400 40px/1.3 var(--type); margin-top: 22px; }
+  .slide .cover-name { font: 800 380px/0.9 var(--cover); letter-spacing: -0.035em; }
+  .slide .cover-name span { display: block; white-space: nowrap; }
+  .slide .cover-sub { font: 600 62px/1.2 var(--cover); letter-spacing: -0.01em; margin-top: 56px; max-width: 860px; }
+  .slide .rows { display: flex; flex-direction: column; margin-top: 48px; }
+  .slide .row { display: grid; grid-template-columns: 96px 1fr auto; gap: 26px; align-items: center;
+                min-height: 160px; border-top: 4px solid currentColor; }
+  .slide .row:last-child { border-bottom: 4px solid currentColor; }
+  .slide .rank { font: 400 104px/1 var(--display); }
+  .slide .who { font: 700 66px/1.2 var(--type); white-space: nowrap; overflow: hidden; padding: 6px 0; border-radius: 4px; }
+  .p-deck .who { cursor: pointer; }
+  .slide .who.redacted { background: var(--ink); color: var(--ink); }
+  .slide.t-ink .who.redacted { background: var(--manila); color: var(--manila); }
+  .slide .count { font: 400 84px/1 var(--display); }
+  .slide .stamp { align-self: flex-end; margin-top: 80px; font: 400 92px/1 var(--display); text-transform: uppercase;
+                  color: var(--accent); border: 11px solid var(--accent); border-radius: 20px; padding: 18px 36px 14px;
+                  opacity: .92; white-space: nowrap; transform: rotate(var(--r, -8deg)); }
+  .slide .stamp.small { font-size: 72px; margin-top: 56px; }
+</style>
+</head>
+<body>
+<div class="p-wrap">
+
+  <header class="p-top"><span>Recap file</span><span>by <a href="https://www.instagram.com/fetu_deen/">@fetu_deen</a></span></header>
+
+  <section class="p-hero">
+    <h1>Your Instagram year, investigated.</h1>
+    <p class="p-lead">Get 12 Story slides about your year on Instagram: your likes, your DMs, your top people, and a little roasting. Free, and your data stays on your phone.</p>
+    <div class="p-stamp">Unofficial</div>
+    <div class="p-strip p-examples" id="examples" data-html2canvas-ignore aria-label="Example slides"></div>
+    <p class="p-small">Example slides with made-up numbers.</p>
+  </section>
+
+  <section class="p-step" id="step1">
+    <h2 class="p-h"><span class="p-num">1</span>Ask Instagram for your data</h2>
+    <ol class="p-taps">
+      <li>Open Instagram, go to your profile and tap the three lines at the top right.</li>
+      <li>Tap <b>Accounts Center</b>. Some phones call it <b>Meta Account</b>.</li>
+      <li>Tap <b>Your information and permissions</b>, then <b>Export your information</b>, then <b>Create export</b>.</li>
+      <li>Pick your Instagram profile, then <b>Export to device</b>.</li>
+      <li>Change two settings before you start:
+        <div class="p-must"><b>Format:</b> JSON. It starts on HTML, so switch it.</div>
+        <div class="p-must"><b>Media quality:</b> Lower, so the download is smaller.</div>
+        Leave <b>Date range</b> on Last year.</li>
+      <li>Tap <b>Start export</b>. Instagram might ask for your Instagram password. That's Instagram asking, not this page.</li>
+      <li>Wait for Instagram's notification or email. Usually minutes, sometimes longer. Then go back to <b>Export your information</b> and download it from <b>Available downloads</b>. It stays there for 4 days.</li>
+    </ol>
+    <p class="p-note"><b>Don't open or unzip the file.</b> Keep the .zip just as it is.</p>
+    <details class="p-more">
+      <summary>On a computer instead?</summary>
+      <p>On instagram.com, click <b>More</b> (bottom left), then <b>Settings</b>, then <b>Accounts Center</b>, and follow the same steps from step 3.</p>
+    </details>
+  </section>
+
+  <section class="p-step p-drop" id="step2">
+    <h2 class="p-h"><span class="p-num">2</span>Pick the file</h2>
+    <input class="p-sr" id="zipInput" type="file" accept=".zip,application/zip,application/x-zip-compressed" multiple>
+    <label class="p-btn p-big" for="zipInput">Choose my Instagram ZIP</label>
+    <p class="p-help">On iPhone it's in <b>Files</b>, in <b>Downloads</b>. Did Instagram send it in several parts? Select them all.</p>
+    <p class="p-help" id="folderHelp">On a computer you can also drop the ZIP here. Already unzipped it? <input class="p-sr" id="folderInput" type="file" webkitdirectory multiple><label class="p-link" for="folderInput">Choose the folder</label>.</p>
+    <p class="p-status" id="status" role="status" aria-live="polite"></p>
+    <p class="p-privacy">Your file is read right here on your device. Nothing is uploaded, and this page never asks for your password.</p>
+  </section>
+
+  <section class="p-step" id="step3" hidden>
+    <h2 class="p-h"><span class="p-num">3</span>Check your slides</h2>
+    <div class="p-fields">
+      <label class="p-field">Name on the cover <input id="nameIn" type="text" autocomplete="off"></label>
+      <label class="p-field">Your username <input id="handleIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label class="p-field">Year <select id="yearIn"></select></label>
+    </div>
+    <p class="p-help">Tap a name on a slide to black it out. Tap it again to bring it back.</p>
+    <div class="p-strip p-deck" id="deck" tabindex="0" data-html2canvas-ignore aria-label="Your slides"></div>
+    <div class="p-nav">
+      <button class="p-btn p-ghost" id="prevBtn" type="button">Previous</button>
+      <span id="deckCount" aria-live="polite"></span>
+      <button class="p-btn p-ghost" id="nextBtn" type="button">Next</button>
+    </div>
+  </section>
+
+  <section class="p-step" id="step4" hidden>
+    <h2 class="p-h"><span class="p-num">4</span>Save and post</h2>
+    <button class="p-btn p-big" id="makeBtn" type="button">Make my images</button>
+    <p class="p-status" id="makeStatus" role="status" aria-live="polite"></p>
+    <div class="p-row" id="saveRow" hidden>
+      <button class="p-btn p-big" id="shareBtn" type="button" hidden>Save all to Photos</button>
+      <button class="p-btn p-big" id="dlBtn" type="button">Download all</button>
+    </div>
+    <p class="p-help" id="saveHelp" hidden>You can also press and hold any image to save it. Post them to your Story in order.</p>
+    <div class="p-gallery" id="gallery" data-html2canvas-ignore></div>
+  </section>
+
+  <footer class="p-foot">
+    <p>Not made by or connected to Instagram or Meta. Just a vibe-coded recap by <a href="https://www.instagram.com/fetu_deen/">@fetu_deen</a>.</p>
+    <p>Everything runs in your browser. Your data isn't uploaded, saved or seen by anyone.</p>
+  </footer>
+</div>
+
+<div id="capture" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.25.0/dist/zip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+/* =====================================================================
+   SETTINGS
+   ===================================================================== */
+const CREATOR  = "@fetu_deen";  // credited on the last slide
+const SITE_URL = "";            // where this page lives, e.g. "recap.fetudeen.com" (shown on the last slide)
+
+/* =====================================================================
+   Small helpers
+   ===================================================================== */
+const $ = (s) => document.querySelector(s);
+const fmt = (n) => Number(n || 0).toLocaleString("en-US");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Instagram scrambles emojis and non-English letters ("ðŸ˜‚" instead of "😂"). This undoes it.
+function fixText(s) {
+  if (typeof s !== "string" || !/[\u0080-ÿ]/.test(s) || /[^\u0000-ÿ]/.test(s)) return s;
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(s, (c) => c.charCodeAt(0))); }
+  catch { return s; }
+}
+
+// Timestamps are seconds since 1970; DMs use milliseconds
+const toDate = (ts) => new Date((ts > 1e10 ? ts / 1000 : ts) * 1000);
+const hourLabel = (h) => `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`;
+function hourFromLabel(label) {
+  const m = /(\d+)\s*(AM|PM)/i.exec(label || "");
+  if (!m) return null;
+  return (Number(m[1]) % 12) + (m[2].toUpperCase() === "PM" ? 12 : 0);
+}
+
+/* =====================================================================
+   1. Which files we need from the export
+   ===================================================================== */
+const WANTED = {
+  posts: /^posts_\d+\.json$/,
+  reels: /^reels\.json$/,
+  stories: /^stories\.json$/,
+  likes: /^liked_posts\.json$/,
+  comments: /^(post_comments_\d+|reels_comments)\.json$/,
+  story_likes: /^story_likes\.json$/,
+  saved: /^saved_posts\.json$/,
+  new_followers: /^followers_\d+\.json$/,
+  new_following: /^following\.json$/,
+};
+
+function categorize(path) {
+  const base = path.split("/").pop();
+  if (/^message_\d+\.json$/.test(base) && /(^|\/)inbox\//.test(path)) return "dm";
+  if (base === "personal_information.json") return "profile";
+  for (const [cat, re] of Object.entries(WANTED)) if (re.test(base)) return cat;
+  return null;
+}
+
+// Reads only the JSON files we need, straight out of the ZIP (photos and videos are skipped)
+async function readZip(file, items, seen) {
+  const reader = new zip.ZipReader(new zip.BlobReader(file));
+  try {
+    for (const entry of await reader.getEntries()) {
+      if (entry.directory) continue;
+      const path = entry.filename;
+      if (/\.html?$/i.test(path)) seen.html++;
+      if (/\.json$/i.test(path)) seen.json++;
+      const cat = categorize(path);
+      if (cat) items.push({ path, cat, text: await entry.getData(new zip.TextWriter()) });
+    }
+  } finally {
+    await reader.close();
+  }
+}
+
+async function readLooseFile(file, items, seen) {
+  const path = file.webkitRelativePath || file.name;
+  if (/\.html?$/i.test(path)) seen.html++;
+  if (!/\.json$/i.test(path)) return;
+  seen.json++;
+  const cat = categorize(path);
+  if (cat) items.push({ path, cat, text: await file.text() });
+}
+
+/* =====================================================================
+   2. Digging through Instagram's messy JSON
+   Instagram has used several layouts for the same files, so these go
+   looking for what we need instead of trusting one exact shape.
+   ===================================================================== */
+const TIME_KEYS = ["timestamp", "creation_timestamp", "timestamp_ms"];
+const USER_RE = /^[A-Za-z0-9._]{1,30}$/;
+
+function firstTimestamp(x) {
+  if (Array.isArray(x)) {
+    for (const v of x) { const t = firstTimestamp(v); if (t) return t; }
+  } else if (x && typeof x === "object") {
+    for (const [k, v] of Object.entries(x)) if (TIME_KEYS.includes(k) && typeof v === "number" && v > 0) return v;
+    for (const v of Object.values(x)) { const t = firstTimestamp(v); if (t) return t; }
+  }
+  return null;
+}
+
+// Finds {"label": "Username", "value": "x"} or {"Username": {"value": "x"}} anywhere inside
+function findLabel(x, labels) {
+  if (Array.isArray(x)) {
+    for (const v of x) { const f = findLabel(v, labels); if (f) return f; }
+  } else if (x && typeof x === "object") {
+    if (labels.includes(x.label) && typeof x.value === "string") return x.value;
+    for (const [k, v] of Object.entries(x)) {
+      if (labels.includes(k) && v && typeof v === "object" && typeof v.value === "string") return v.value;
+      const f = findLabel(v, labels);
+      if (f) return f;
+    }
+  }
+  return null;
+}
+
+function findUsername(e) {
+  if (!e || typeof e !== "object" || Array.isArray(e)) return null;
+  if (typeof e.title === "string" && USER_RE.test(e.title)) return e.title;
+  const f = findLabel(e, ["Username", "Media Owner"]);
+  if (f) return f;
+  for (const it of e.string_list_data || []) if (typeof it?.value === "string" && USER_RE.test(it.value)) return it.value;
+  return null;
+}
+
+function getEntries(data) {
+  if (Array.isArray(data)) return data;
+  if (data && typeof data === "object") {
+    const lists = Object.values(data).filter(Array.isArray);
+    if (lists.length) return lists.reduce((a, b) => (b.length > a.length ? b : a));
+  }
+  return [];
+}
+
+function buildModel(items) {
+  const cats = Object.fromEntries(Object.keys(WANTED).map((k) => [k, []]));
+  const chats = new Map();          // chat folder -> { name, msgs }
+  const chatsPerPerson = new Map(); // used to work out which DM name is the owner
+  let profile = {};
+
+  for (const it of items) {
+    let data;
+    try { data = JSON.parse(it.text); } catch { continue; }
+
+    if (it.cat === "profile") {
+      profile = { username: findLabel(data, ["Username"]), name: fixText(findLabel(data, ["Name"])) };
+    } else if (it.cat === "dm") {
+      if (!data || typeof data !== "object") continue;
+      const id = it.path.split("/").slice(0, -1).join("/");
+      let chat = chats.get(id);
+      if (!chat) {
+        chat = { name: fixText(data.title || id.split("/").pop()), msgs: [] };
+        chats.set(id, chat);
+        for (const p of data.participants || []) {
+          const n = fixText(p?.name || "");
+          chatsPerPerson.set(n, (chatsPerPerson.get(n) || 0) + 1);
+        }
+      }
+      for (const m of data.messages || []) {
+        if (m?.timestamp_ms) chat.msgs.push({ when: toDate(m.timestamp_ms), sender: fixText(m.sender_name || "") });
+      }
+    } else {
+      for (const e of getEntries(data)) {
+        const ts = firstTimestamp(e);
+        if (ts) cats[it.cat].push({ when: toDate(ts), user: findUsername(e) });
+      }
+    }
+  }
+
+  // The owner is in every chat, so the name in the most chats is them
+  let me = null, most = 0;
+  for (const [n, c] of chatsPerPerson) if (c > most) { most = c; me = n; }
+
+  const years = new Set();
+  for (const list of Object.values(cats)) for (const r of list) years.add(r.when.getFullYear());
+  for (const chat of chats.values()) for (const m of chat.msgs) years.add(m.when.getFullYear());
+  const thisYear = new Date().getFullYear();
+
+  return { cats, chats, me, profile, years: [...years].filter((y) => y >= 2010 && y <= thisYear).sort((a, b) => b - a) };
+}
+
+/* =====================================================================
+   3. The numbers for one year (same as recap.py)
+   ===================================================================== */
+function topN(map, n) {
+  return [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, n);
+}
+
+function computeRecap(model, year) {
+  const c = {};
+  for (const [k, list] of Object.entries(model.cats)) c[k] = list.filter((r) => r.when.getFullYear() === year);
+
+  const dmsSent = [], allDms = [], chatSizes = [];
+  for (const chat of model.chats.values()) {
+    const msgs = chat.msgs.filter((m) => m.when.getFullYear() === year);
+    chatSizes.push({ name: chat.name, messages: msgs.length });
+    for (const m of msgs) {
+      allDms.push(m.when);
+      if (m.sender === model.me) dmsSent.push(m.when);
+    }
+  }
+
+  const days = new Map(), dayDates = new Map();
+  for (const d of allDms) {
+    const k = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    days.set(k, (days.get(k) || 0) + 1);
+    if (!dayDates.has(k)) dayDates.set(k, d);
+  }
+  const [busiestDay] = topN(days, 1);
+
+  const love = new Map();
+  for (const k of ["likes", "comments", "story_likes"]) {
+    for (const r of c[k]) if (r.user) love.set(r.user, (love.get(r.user) || 0) + 1);
+  }
+
+  const actions = [];
+  for (const k of ["posts", "reels", "stories", "likes", "comments", "story_likes", "saved", "new_following"]) {
+    for (const r of c[k]) actions.push(r.when);
+  }
+  actions.push(...dmsSent);
+  const hours = new Map();
+  for (const d of actions) hours.set(d.getHours(), (hours.get(d.getHours()) || 0) + 1);
+  const [peak] = topN(hours, 1);
+
+  return {
+    year,
+    posts: c.posts.length, reels: c.reels.length, stories: c.stories.length,
+    likes_given: c.likes.length, comments: c.comments.length, story_likes: c.story_likes.length,
+    saved: c.saved.length, new_followers: c.new_followers.length, new_following: c.new_following.length,
+    dms_sent: dmsSent.length, dms_total: allDms.length,
+    busiest_dm_day: busiestDay
+      ? { date: dayDates.get(busiestDay[0]).toLocaleDateString("en-US", { month: "long", day: "numeric" }), messages: busiestDay[1] }
+      : null,
+    top_accounts: topN(love, 5).map(([username, count]) => ({ username, count })),
+    top_chats: chatSizes.filter((x) => x.messages > 0).sort((a, b) => b.messages - a.messages).slice(0, 5),
+    peak_hour: peak ? hourLabel(peak[0]) : null,
+  };
+}
+
+/* =====================================================================
+   4. The jokes and the slides
+   ===================================================================== */
+const jokes = {
+  hour(label) {
+    const h = hourFromLabel(label);
+    if (h === null)        return { note: "", stamp: "Always online" };
+    if (h >= 22 || h <= 3) return { note: "Where “I'll sleep early tonight” goes to die.", stamp: "Go to sleep" };
+    if (h <= 9)            return { note: "Scrolling before brushing your teeth. Bold.", stamp: "Brush first" };
+    if (h <= 16)           return { note: "Peak “I'm being productive” hours. Sure.", stamp: "Back to work" };
+    return                        { note: "The after-work scroll. Honestly, valid.", stamp: "Valid" };
+  },
+  dms(sent, total) {
+    const p = pct(sent, total);
+    if (p < 45)  return `Only ${p}% of the convo. Listener… or left-on-read?`;
+    if (p <= 55) return `${p}% of the convo. Suspiciously balanced.`;
+    return `${p}% of the convo. You ARE the group chat.`;
+  },
+  follows(followers, following) {
+    if (following > followers * 1.5) return { note: `Meanwhile you followed ${fmt(following)}.`, stamp: "Math not mathing" };
+    if (followers > following)       return { note: `You only followed ${fmt(following)}.`, stamp: "Main character" };
+    return { note: `You followed ${fmt(following)}. Fair trade.`, stamp: "Even steven" };
+  },
+};
+
+const stamp = (text, rot = -8, extra = "") => `<div class="stamp ${extra}" style="--r:${rot}deg">${esc(text)}</div>`;
+
+function rows(items) {
+  return `<div class="rows">${items.map((it, i) => `
+    <div class="row">
+      <span class="rank">${i + 1}</span>
+      <span class="who" data-key="${esc(it.name)}">${esc(it.name)}</span>
+      <span class="count">${fmt(it.count)}</span>
+    </div>`).join("")}</div>`;
+}
+
+// "Fetu-Deen" -> "Fetu-" / "Deen";  "Hana Mesfin" -> "Hana" / "Mesfin"
+function nameLines(name) {
+  const n = (name || "You").trim() || "You";
+  let parts = [n];
+  if (n.includes("-")) {
+    const i = n.indexOf("-");
+    parts = [n.slice(0, i + 1), n.slice(i + 1)];
+  } else if (n.includes(" ") && n.length > 8) {
+    const spaces = [...n].map((ch, i) => (ch === " " ? i : -1)).filter((i) => i >= 0);
+    const i = spaces.reduce((a, b) => (Math.abs(b - n.length / 2) < Math.abs(a - n.length / 2) ? b : a));
+    parts = [n.slice(0, i), n.slice(i + 1)];
+  }
+  return parts.filter(Boolean).map((p) => `<span class="fit-group">${esc(p)}</span>`).join("");
+}
+
+function buildSlides(r, who) {
+  const header = (left) => `<header class="file"><span>${esc(left)}</span><span>${esc(who.handle)}</span></header>`;
+  const noPosts = r.posts === 0 && r.reels === 0;
+  const hour = jokes.hour(r.peak_hour);
+  const follow = jokes.follows(r.new_followers, r.new_following);
+  const s = [];
+
+  s.push({ theme: "t-insta", html: `${header("Case file " + r.year)}
+    <div class="main">
+      <div class="cover-name">${nameLines(who.name)}</div>
+      <div class="cover-sub">${r.year} on Instagram, investigated.</div>
+      ${stamp("Classified", -9)}
+    </div>` });
+
+  s.push({ theme: "t-manila", html: `${header("Exhibit A")}
+    <div class="main">${noPosts ? `
+      <div class="big">0</div>
+      <div class="label">feed posts in ${r.year}</div>
+      <p class="note">But ${fmt(r.stories)} stories. Commitment issues? Never heard of her.</p>
+      ${stamp("Grid abandoned", -7)}` : `
+      <div class="big fit" data-min="160">${fmt(r.posts)}</div>
+      <div class="label">posts in ${r.year}</div>
+      <p class="note">Plus ${fmt(r.reels)} reels and ${fmt(r.stories)} stories.</p>
+      ${stamp("Content creator?", -7)}`}
+    </div>` });
+
+  s.push({ theme: "t-cobalt", html: `${header("Exhibit B")}
+    <div class="main">
+      <div class="big fit" data-min="160">${fmt(r.likes_given)}</div>
+      <div class="label">posts liked</div>
+      <p class="note">Plus ${fmt(r.story_likes)} story likes. Thumb is in Olympic shape.</p>
+      ${stamp("Serial liker", -6)}
+    </div>` });
+
+  s.push({ theme: "t-tomato", html: `${header("Exhibit C")}
+    <div class="main">
+      <div class="big fit" data-min="160">${fmt(r.comments)}</div>
+      <div class="label">comments all year</div>
+      <p class="note">${r.saved ? `${fmt(r.saved)} posts saved “for later.” Later never came.` : "Zero posts saved. Living in the moment."}</p>
+      ${stamp(r.comments < 100 ? "Lurker confirmed" : "Loud & proud", -8)}
+    </div>` });
+
+  if (r.top_accounts.length) s.push({ theme: "t-manila", html: `${header("Exhibit D")}
+    <div class="main">
+      <div class="headline fit" data-min="80">Prime suspects</div>
+      <div class="sub">Most likes, comments & story likes.</div>
+      ${rows(r.top_accounts.map((a) => ({ name: "@" + a.username, count: a.count })))}
+      ${stamp("You know what you did", -5, "small")}
+    </div>` });
+
+  if (r.dms_total > 0) s.push({ theme: "t-ink", html: `${header("Exhibit E")}
+    <div class="main">
+      <div class="big fit" data-min="160">${fmt(r.dms_sent)}</div>
+      <div class="label">DMs sent</div>
+      <p class="note">${jokes.dms(r.dms_sent, r.dms_total)}</p>
+      ${stamp("Keyboard tired", -7)}
+    </div>` });
+
+  if (r.busiest_dm_day) s.push({ theme: "t-cobalt", html: `${header("Exhibit F")}
+    <div class="main">
+      <div class="big fit" data-min="160">${fmt(r.busiest_dm_day.messages)}</div>
+      <div class="label">messages on ${esc(r.busiest_dm_day.date)}</div>
+      <p class="note">One day. We're not asking.</p>
+      ${stamp("Sealed", -10)}
+    </div>` });
+
+  if (r.top_chats.length) s.push({ theme: "t-tomato", html: `${header("Exhibit G")}
+    <div class="main">
+      <div class="headline fit" data-min="80">Most wanted chats</div>
+      ${rows(r.top_chats.map((c) => ({ name: c.name, count: c.messages })))}
+      ${stamp("Mute button? Never met her", -5, "small")}
+    </div>` });
+
+  s.push({ theme: "t-manila", html: `${header("Exhibit H")}
+    <div class="main">
+      <div class="big fit" data-min="160">+${fmt(r.new_followers)}</div>
+      <div class="label">new followers</div>
+      <p class="note">${follow.note}</p>
+      ${stamp(follow.stamp, -7)}
+    </div>` });
+
+  if (r.peak_hour) s.push({ theme: "t-ink", html: `${header("Exhibit I")}
+    <div class="main">
+      <div class="big mid fit" data-min="160">${esc(r.peak_hour)}</div>
+      <div class="label">your peak hour</div>
+      <p class="note">${hour.note}</p>
+      ${stamp(hour.stamp, -7)}
+    </div>` });
+
+  s.push({ theme: "t-cobalt", html: `${header("Closing statement")}
+    <div class="main">
+      <div class="headline huge">That's a wrap.</div>
+      <p class="note">Not made by Instagram. Just a vibe-coded recap.</p>
+      ${stamp("Unofficial", -8)}
+    </div>` });
+
+  s.push({ theme: "t-tomato", html: `${header("P.S.")}
+    <div class="main">
+      <div class="headline huge fit" data-min="120">Want yours?</div>
+      <p class="note">${SITE_URL ? `Get it free at ${esc(SITE_URL)}` : `Ask ${esc(CREATOR)} for the link.`}</p>
+      <p class="note">Made by ${esc(CREATOR)}. No password, no uploads.</p>
+      ${stamp("Free. No catch.", -7)}
+    </div>` });
+
+  return s;
+}
+
+/* =====================================================================
+   5. Showing slides: scale to fit, shrink long text
+   ===================================================================== */
+function fit(el, min) {
+  let size = parseFloat(el.dataset.max || getComputedStyle(el).fontSize);
+  el.dataset.max = size;
+  el.style.fontSize = size + "px";
+  while (el.scrollWidth > el.clientWidth && size > min) { size -= 4; el.style.fontSize = size + "px"; }
+}
+function fitSlide(slide) {
+  slide.querySelectorAll(".fit").forEach((el) => fit(el, Number(el.dataset.min || 80)));
+  slide.querySelectorAll(".who").forEach((el) => fit(el, 34));
+  const group = [...slide.querySelectorAll(".fit-group")];
+  if (group.length) {
+    group.forEach((el) => fit(el, 120));
+    const smallest = Math.min(...group.map((el) => parseFloat(el.style.fontSize)));
+    group.forEach((el) => (el.style.fontSize = smallest + "px"));
+  }
+}
+function sizeFrames(strip) {
+  const f = strip.querySelector(".p-frame");
+  if (f) strip.style.setProperty("--s", f.clientWidth / 1080);
+}
+function renderInto(strip, slides) {
+  strip.innerHTML = slides.map(({ theme, html }) =>
+    `<div class="p-frame"><div class="p-stage"><section class="slide ${theme}">${html}</section></div></div>`).join("");
+  sizeFrames(strip);
+  strip.querySelectorAll(".slide").forEach(fitSlide);
+}
+
+/* =====================================================================
+   6. The page: state, steps, buttons
+   ===================================================================== */
+const state = { model: null, recap: null, year: null, redacted: new Set(), files: [], urls: [] };
+const deck = $("#deck"), statusEl = $("#status"), makeStatus = $("#makeStatus");
+const isTouch = matchMedia("(pointer: coarse)").matches;
+
+const SAMPLE = {
+  year: 2026, posts: 0, reels: 0, stories: 64, likes_given: 1204, comments: 31, story_likes: 880, saved: 12,
+  new_followers: 48, new_following: 96, dms_sent: 2210, dms_total: 5032,
+  busiest_dm_day: { date: "March 8", messages: 301 },
+  top_accounts: [["your_bestie", 142], ["that_one_cousin", 97], ["gym_crush", 63], ["meme_dealer", 51], ["mom", 40]]
+    .map(([username, count]) => ({ username, count })),
+  top_chats: [], peak_hour: "11 PM",
+};
+
+function setStatus(el, text, isError = false) {
+  el.textContent = text;
+  el.classList.toggle("p-err", isError);
+}
+
+function who() {
+  const h = $("#handleIn").value.trim().replace(/^@+/, "");
+  return { name: $("#nameIn").value.trim() || "You", handle: h ? "@" + h : "" };
+}
+
+function renderDeck() {
+  state.recap = computeRecap(state.model, state.year);
+  renderInto(deck, buildSlides(state.recap, who()));
+  deck.querySelectorAll(".who").forEach((el) => el.classList.toggle("redacted", state.redacted.has(el.dataset.key)));
+  deck.scrollLeft = 0;
+  updateCount();
+  resetImages();
+}
+
+function updateCount() {
+  const frames = deck.querySelectorAll(".p-frame");
+  if (!frames.length) return;
+  const i = Math.round(deck.scrollLeft / (frames[0].offsetWidth + 12));
+  $("#deckCount").textContent = `${Math.min(i + 1, frames.length)} / ${frames.length}`;
+}
+function deckStep(dir) {
+  const f = deck.querySelector(".p-frame");
+  if (!f) return;
+  const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  deck.scrollBy({ left: dir * (f.offsetWidth + 12), behavior: smooth ? "smooth" : "auto" });
+}
+
+async function handleFiles(fileList) {
+  const files = [...(fileList || [])];
+  if (!files.length) return;
+  if (typeof zip === "undefined") return setStatus(statusEl, "Part of this page didn't load. Check your internet connection and refresh.", true);
+  zip.configure({ useWebWorkers: false });
+
+  setStatus(statusEl, "Opening your file…");
+  const items = [], seen = { html: 0, json: 0 };
+  try {
+    for (const f of files) {
+      if (/\.zip$/i.test(f.name) || /zip/.test(f.type)) await readZip(f, items, seen);
+      else await readLooseFile(f, items, seen);
+    }
+  } catch (err) {
+    console.error(err);
+    return setStatus(statusEl, "Couldn't open that file. Pick the ZIP you downloaded from Instagram. If it came in several parts, select all of them at once.", true);
+  }
+
+  if (!items.length) {
+    return setStatus(statusEl, seen.html && !seen.json
+      ? "This download is in HTML format. Go back to Instagram, make a new export and set Format to JSON."
+      : "That doesn't look like an Instagram export. Pick the ZIP you downloaded from Instagram.", true);
+  }
+
+  setStatus(statusEl, "Got it. Counting your year…");
+  await sleep(30);
+  state.model = buildModel(items);
+  if (!state.model.years.length) return setStatus(statusEl, "Found your export, but there's no dated activity in it.", true);
+
+  const now = new Date();
+  const preferred = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+  state.year = state.model.years.includes(preferred) ? preferred : state.model.years[0];
+  $("#yearIn").innerHTML = state.model.years.map((y) => `<option value="${y}">${y}</option>`).join("");
+  $("#yearIn").value = String(state.year);
+  $("#nameIn").value = state.model.profile.name || state.model.me || "";
+  $("#handleIn").value = state.model.profile.username || "";
+  state.redacted.clear();
+
+  $("#step3").hidden = false;
+  $("#step4").hidden = false;
+  renderDeck();
+  setStatus(statusEl, "Done! Your slides are ready below.");
+  $("#step3").scrollIntoView({ block: "start" });
+}
+
+/* ---------- Images ---------- */
+function resetImages() {
+  state.urls.forEach((u) => URL.revokeObjectURL(u));
+  state.files = []; state.urls = [];
+  $("#gallery").innerHTML = "";
+  $("#saveRow").hidden = true;
+  $("#saveHelp").hidden = true;
+  $("#makeBtn").hidden = false;
+  setStatus(makeStatus, "");
+}
+
+async function capture(slide) {
+  const cap = $("#capture");
+  cap.replaceChildren(slide.cloneNode(true));
+  const canvas = await html2canvas(cap.firstElementChild, {
+    width: 1080, height: 1920, scale: 1, backgroundColor: null, logging: false,
+    windowWidth: 1080, windowHeight: 1920, scrollX: 0, scrollY: 0,
+    onclone: (doc) => { doc.getElementById("capture").style.left = "0px"; },
+  });
+  cap.replaceChildren();
+  return new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error("toBlob failed"))), "image/png"));
+}
+
+function canShareFiles(files) {
+  try { return !!(navigator.canShare && navigator.canShare({ files })); } catch { return false; }
+}
+
+async function makeImages() {
+  if (typeof html2canvas === "undefined") return setStatus(makeStatus, "Part of this page didn't load. Check your internet connection and refresh.", true);
+  const btn = $("#makeBtn");
+  btn.disabled = true;
+  try {
+    await document.fonts.ready;
+    const slides = [...deck.querySelectorAll(".slide")];
+    const files = [];
+    for (let i = 0; i < slides.length; i++) {
+      setStatus(makeStatus, `Making image ${i + 1} of ${slides.length}…`);
+      const blob = await capture(slides[i]);
+      files.push(new File([blob], `recap-${String(i + 1).padStart(2, "0")}.png`, { type: "image/png" }));
+    }
+    state.files = files;
+    state.urls = files.map((f) => URL.createObjectURL(f));
+    $("#gallery").innerHTML = state.urls.map((u, i) => `<img src="${u}" alt="Slide ${i + 1}">`).join("");
+    const share = isTouch && canShareFiles(files);
+    $("#shareBtn").hidden = !share;
+    $("#dlBtn").classList.toggle("p-ghost", share);
+    $("#saveRow").hidden = false;
+    $("#saveHelp").hidden = false;
+    btn.hidden = true;
+    setStatus(makeStatus, `${files.length} images ready.`);
+  } catch (err) {
+    console.error(err);
+    setStatus(makeStatus, "Something went wrong making the images. Try again, or take screenshots of the slides above.", true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* ---------- Wiring ---------- */
+$("#zipInput").addEventListener("change", (e) => handleFiles(e.target.files));
+$("#folderInput").addEventListener("change", (e) => handleFiles(e.target.files));
+$("#folderHelp").hidden = isTouch;
+
+const drop = $("#step2");
+["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("p-over"); }));
+["dragleave", "drop"].forEach((t) => drop.addEventListener(t, () => drop.classList.remove("p-over")));
+drop.addEventListener("drop", (e) => { e.preventDefault(); handleFiles(e.dataTransfer.files); });
+
+let typing;
+["#nameIn", "#handleIn"].forEach((id) => $(id).addEventListener("input", () => {
+  clearTimeout(typing);
+  typing = setTimeout(renderDeck, 350);
+}));
+$("#yearIn").addEventListener("change", (e) => { state.year = Number(e.target.value); renderDeck(); });
+
+deck.addEventListener("click", (e) => {
+  const el = e.target.closest(".who");
+  if (!el) return;
+  const key = el.dataset.key;
+  if (state.redacted.has(key)) state.redacted.delete(key); else state.redacted.add(key);
+  deck.querySelectorAll(".who").forEach((w) => w.classList.toggle("redacted", state.redacted.has(w.dataset.key)));
+  resetImages();
+});
+deck.addEventListener("scroll", updateCount, { passive: true });
+deck.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") { e.preventDefault(); deckStep(1); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); deckStep(-1); }
+});
+$("#prevBtn").addEventListener("click", () => deckStep(-1));
+$("#nextBtn").addEventListener("click", () => deckStep(1));
+
+$("#makeBtn").addEventListener("click", makeImages);
+$("#shareBtn").addEventListener("click", async () => {
+  try { await navigator.share({ files: state.files }); }
+  catch (err) {
+    if (err.name !== "AbortError") setStatus(makeStatus, "Couldn't open the share menu. Press and hold each image to save it instead.", true);
+  }
+});
+$("#dlBtn").addEventListener("click", async () => {
+  for (let i = 0; i < state.files.length; i++) {
+    const a = document.createElement("a");
+    a.href = state.urls[i];
+    a.download = state.files[i].name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    await sleep(350);
+  }
+});
+
+const resizer = new ResizeObserver(() => { sizeFrames($("#examples")); sizeFrames(deck); });
+resizer.observe(document.body);
+
+// Example slides at the top (made-up numbers)
+const fontsReady = Promise.all([
+  '400 100px "Anton"', '400 40px "Courier Prime"', '700 40px "Courier Prime"',
+  '800 100px "Bricolage Grotesque"', '600 60px "Bricolage Grotesque"',
+].map((f) => document.fonts.load(f).catch(() => null)));
+fontsReady.then(() => {
+  const ex = buildSlides(SAMPLE, { name: "Your Name", handle: "@you" });
+  renderInto($("#examples"), [ex[0], ex[2], ex[4]]);
+});
+</script>
+</body>
+</html>
